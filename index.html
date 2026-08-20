@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Auraline Assurances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marine:#1F3A5F;--marine-900:#14263E;--marine-800:#1A3050;--marine-700:#1F3A5F;--marine-600:#2A4A76;
+  --dore-700:#8F7145;--dore-600:#9E7E4E;--dore-500:#B08D57;--dore-300:#CBAE82;--dore-tint:rgba(176,141,87,.12);
+  --creme-100:#FBF9F4;--creme-200:#F4F1EA;--creme-300:#E6E0D2;--blanc:#fff;
+  --encre:#33383F;--gris:#6B7280;--gris-200:#D9DCE1;--gris-500:#4A5059;--alerte:#A8443A;
+  --filet:linear-gradient(90deg,#B08D57 0%,rgba(176,141,87,.15) 100%);
+  --titre:'Spectral',Georgia,serif;--corps:'Source Sans 3',Arial,Helvetica,sans-serif;
+  --ombre:0 2px 10px rgba(27,42,77,.06);--ombre-lg:0 12px 30px rgba(27,42,77,.12);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --facade:url('images/facade.png');
+}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;font:400 16px/1.65 var(--corps);color:var(--encre);
+  background-color:var(--creme-100);
+  background-image:linear-gradient(rgba(251,249,244,.93),rgba(251,249,244,.93)),var(--facade);
+  background-size:cover;background-position:50% 30%;background-attachment:fixed}
+a{color:var(--dore-700);text-decoration:none}
+a:hover{color:var(--dore-500);text-decoration:underline}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.surtitre{font:700 12px/1 var(--corps);letter-spacing:.22em;text-transform:uppercase;color:var(--dore-700)}
+.filet{height:2px;background:var(--filet);border:0;margin:0}
+
+/* en-tête */
+header{padding-top:clamp(24px,5vw,52px)}
+.meteo{display:flex;align-items:center;flex-wrap:wrap;gap:18px 34px}
+.meteo .sep{width:1px;align-self:stretch;background:var(--creme-300)}
+.jour{font:500 20px/1.2 var(--titre);color:var(--marine-700)}
+.lieu,.legende{font:400 14px/1.4 var(--corps);color:var(--gris)}
+.temp{font:700 20px/1.1 var(--corps);color:var(--marine-700)}
+.temp sup{font-size:12px}
+.titrage{margin-top:46px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+h1{margin:0;font:400 clamp(30px,3.4vw,44px)/1.1 var(--titre);text-transform:uppercase;color:var(--dore-500);letter-spacing:.02em}
+.chapo{margin:0;max-width:100%;text-wrap:balance;font:400 clamp(15px,1.5vw,19px)/1.65 var(--corps)}
+
+/* bandeau image */
+.bandeau{position:relative;overflow:hidden;border-radius:10px;box-shadow:var(--ombre);margin-top:clamp(24px,4vw,46px)}
+.bandeau img{display:block;width:100%;height:clamp(200px,34vw,420px);object-fit:cover;object-position:50% 40%}
+.bandeau .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,38,62,.86) 0%,rgba(20,38,62,.55) 45%,rgba(20,38,62,.05) 100%)}
+.bandeau .texte{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:clamp(20px,4vw,44px)}
+.bandeau p{margin:0;max-width:30ch;font:400 clamp(20px,3.2vw,32px)/1.25 var(--titre);color:var(--creme-100)}
+.bandeau em{font-style:italic;color:var(--dore-300)}
+.trait{width:64px;height:2px;background:var(--filet)}
+
+/* cartes */
+.grille{display:grid;gap:24px;margin-top:clamp(24px,4vw,46px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:stretch}
+.carte{position:relative;overflow:hidden;border-radius:10px;background:var(--blanc);border:1px solid var(--creme-300);box-shadow:var(--ombre);padding:clamp(24px,4vw,32px)}
+.carte.creme{background:var(--creme-100)}
+.carte .haut{position:absolute;top:0;left:0;height:3px;width:64px;background:var(--filet)}
+.carte h2{margin:8px 0 0;font:500 20px/1.4 var(--titre);color:var(--marine-700)}
+.lignes{margin-top:20px}
+.ligne{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--creme-300)}
+.ligne b{font-weight:600;color:var(--marine-800)}
+.ferme{font-style:italic;color:var(--gris)}
+.pastille{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:6px 14px;border-radius:999px;background:var(--creme-200);font:700 13px/1 var(--corps);color:var(--marine-800)}
+.pastille i{width:7px;height:7px;border-radius:50%;background:var(--gris);display:inline-block}
+.pastille.ouvert{background:#E7F0EA;color:#2F5B45}.pastille.ouvert i{background:#3F7A5B}
+.coord{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--creme-300)}
+.coord .rond{flex:none;width:40px;height:40px;border-radius:999px;background:var(--creme-200);display:grid;place-items:center}
+.coord .lab{font:700 12px/1 var(--corps);letter-spacing:.12em;text-transform:uppercase;color:var(--dore-700)}
+.mentions-min{margin:16px 0 0;font:400 14px/1.6 var(--corps);color:var(--gris)}
+
+/* services */
+.services{padding-top:clamp(48px,8vw,84px)}
+.services .intro{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.services h2{margin:0;font:400 36px/1.2 var(--titre);color:var(--marine-700)}
+.services .intro p{margin:0;font:400 19px/1.65 var(--corps);color:var(--gris)}
+.svc-grille{display:grid;gap:24px;margin-top:44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.svc{position:relative;overflow:hidden;border-radius:10px;background:var(--creme-100);border:1px solid var(--creme-300);box-shadow:var(--ombre);transition:transform 240ms var(--ease),box-shadow 240ms var(--ease),background 240ms var(--ease)}
+.svc:hover{transform:translateY(-2px);box-shadow:var(--ombre-lg);background:var(--dore-tint)}
+.svc .in{padding:clamp(24px,4vw,32px);display:flex;flex-direction:column;gap:10px}
+.svc h3{margin:0;font:500 21px/1.3 var(--titre);color:var(--marine-700)}
+.svc a{font-weight:600;word-break:break-word}
+.svc p{margin:4px 0 0}
+.svc.large{grid-column:1/-1}
+.note{margin-top:24px;padding:22px;text-align:center;background:var(--blanc);border:1px solid var(--creme-300);border-radius:6px}
+
+/* section marine + formulaire */
+.marine{position:relative;overflow:hidden;margin-top:clamp(48px,8vw,96px);background-color:var(--marine-700);
+  background-image:linear-gradient(180deg,rgba(31,58,95,.90) 0%,rgba(20,38,62,.94) 100%),var(--facade);
+  background-size:cover;background-position:50% 30%;background-attachment:fixed}
+.marine .inner{position:relative;max-width:860px;margin:0 auto;padding:clamp(48px,8vw,96px) clamp(16px,4vw,32px) clamp(56px,8vw,104px)}
+.form-carte{position:relative;overflow:hidden;border-radius:10px;background:var(--blanc);border:1px solid var(--creme-300);box-shadow:var(--ombre);padding:clamp(24px,4vw,44px)}
+.form-carte h2{margin:10px 0 0;font:400 32px/1.2 var(--titre);color:var(--marine-700)}
+.form-carte .aide{margin:12px 0 0;font:400 14px/1.4 var(--corps);color:var(--gris)}
+form{display:flex;flex-direction:column;gap:26px;margin-top:26px}
+.champ{display:flex;flex-direction:column;gap:6px;min-width:0}
+.champ>label{font:700 12px/1 var(--corps);letter-spacing:.06em;text-transform:uppercase;color:var(--gris-500)}
+input,select,textarea{width:100%;font:400 16px/1.65 var(--corps);color:var(--encre);background:var(--blanc);
+  border:1px solid var(--gris-200);border-radius:6px;padding:0 14px;height:46px;outline:none;transition:border-color 180ms var(--ease),box-shadow 180ms var(--ease)}
+select{appearance:none;padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B08D57' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+textarea{height:auto;padding:14px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--dore-500);box-shadow:0 0 0 3px rgba(176,141,87,.55)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+.pro{display:none;flex-direction:column;gap:20px;padding:24px;background:var(--creme-100);border:1px solid var(--creme-300);border-radius:6px}
+.pro.on{display:flex}
+.pro .titre{font:700 12px/1 var(--corps);letter-spacing:.12em;text-transform:uppercase;color:var(--dore-700)}
+.pro .sous{font:400 14px/1.4 var(--corps);color:var(--gris)}
+.hint{font:400 12px/1.4 var(--corps);color:var(--gris)}
+.err{font:400 12px/1.4 var(--corps);color:var(--alerte)}
+input.ko,select.ko,textarea.ko{border-color:var(--alerte)}
+.consent{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--marine-700)}
+.consent span{font:400 14px/1.4 var(--corps)}
+.envoi{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+button{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;border:1px solid var(--marine-700);
+  border-radius:6px;background:var(--marine-700);color:var(--creme-100);font:700 16px/1 var(--corps);letter-spacing:.03em;cursor:pointer;transition:background 180ms var(--ease)}
+button:hover{background:var(--marine-600);border-color:var(--marine-600)}
+button.ghost{background:transparent;color:var(--marine-700);border-color:var(--marine-700);height:44px;padding:0 22px;font-size:15px}
+button.ghost:hover{background:rgba(31,58,95,.05)}
+#merci{display:none;flex-direction:column;gap:20px}
+#merci.on{display:flex}
+#merci h2{margin:0;font:500 26px/1.4 var(--titre);color:var(--marine-700)}
+
+/* mentions discrètes */
+.legal{background:rgba(251,249,244,.75);border-top:1px solid var(--creme-300);padding:clamp(32px,5vw,46px) 0 40px}
+.legal .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:44px}
+.legal span{font:700 12px/1 var(--corps);letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.legal p{margin:10px 0 0;font:400 12px/1.75 var(--corps);color:var(--gris)}
+
+footer{background-color:var(--marine-700);
+  background-image:linear-gradient(180deg,rgba(31,58,95,.90) 0%,rgba(20,38,62,.94) 100%),var(--facade);
+  background-size:cover;background-position:50% 30%;background-attachment:fixed;padding:clamp(24px,4vw,34px) 0}
+footer a.logo{display:inline-block;width:260px;opacity:.95}
+footer a.logo:hover{opacity:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="meteo">
+      <div>
+        <div class="surtitre">Aujourd'hui</div>
+        <div class="jour" id="jour">—</div>
+        <div class="lieu">Nanterre</div>
+      </div>
+      <div class="sep"></div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="3.2"></circle>
+          <path d="M8 2.2v1.4M8 12.4v1.4M2.2 8h1.4M12.4 8h1.4M4 4l1 1M11 11l1 1M12 4l-1 1M5 11l-1 1"></path>
+          <path d="M9.5 20.5h8.2a3.3 3.3 0 0 0 .3-6.6 4.6 4.6 0 0 0-8.8-.9 3.7 3.7 0 0 0 .3 7.5Z" stroke="#3A5C8A"></path>
+        </svg>
+        <div>
+          <div class="temp">19<sup>°</sup></div>
+          <div class="legende">Partiellement nuageux</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="titrage">
+      <h1>Entrons en contact</h1>
+      <hr class="filet" style="width:120px;margin:20px 0 4px">
+      <p class="chapo">Une question, un contrat à revoir, un projet à couvrir : écrivez-nous, un conseiller dédié vous répondra.</p>
+    </div>
+
+    <div class="bandeau">
+      <img src="images/famille-jardin.png" alt="Une famille dans le jardin de sa maison">
+      <div class="voile"></div>
+      <div class="texte">
+        <span class="trait"></span>
+        <p>La confiance au cœur de vos <em>protections</em></p>
+      </div>
+    </div>
+
+    <div class="grille">
+      <div class="carte">
+        <div class="surtitre">Horaires d'ouverture</div>
+        <h2>Nous joindre</h2>
+        <div class="lignes">
+          <div class="ligne"><b>Lundi – Jeudi</b><span>9h30–12h · 13h30–17h30</span></div>
+          <div class="ligne"><b>Vendredi</b><span>9h30–12h · 13h30–17h00</span></div>
+          <div class="ligne"><b>Samedi – Dimanche</b><span class="ferme">Fermé</span></div>
+        </div>
+        <span class="pastille" id="statut"><i></i>Fermé actuellement</span>
+      </div>
+
+      <div class="carte">
+        <div class="surtitre">Coordonnées</div>
+        <h2>Auraline Assurances</h2>
+        <div class="lignes">
+          <div class="coord">
+            <span class="rond"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg></span>
+            <div><div class="lab">Téléphone</div><div class="ferme">À venir prochainement</div></div>
+          </div>
+          <div class="coord">
+            <span class="rond"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"></rect><path d="m3 6 9 6.5L21 6"></path></svg></span>
+            <div><div class="lab">E‑mail</div><a href="mailto:contact@auralineassurances.fr" style="color:#1A3050">contact@auralineassurances.fr</a></div>
+          </div>
+          <div class="coord">
+            <span class="rond"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1F3A5F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5Z"></path></svg></span>
+            <div><div class="lab">Site</div><a href="https://www.auralineassurances.fr" style="color:#1A3050">auralineassurances.fr</a></div>
+          </div>
+        </div>
+        <p class="mentions-min">Courtage en assurances · ORIAS n° <strong style="color:#1A3050">en cours d'enregistrement</strong>, vérifiable sur <a href="https://www.orias.fr">orias.fr</a>.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="services">
+  <div class="wrap">
+    <div class="intro">
+      <h2>À qui écrire, selon votre demande</h2>
+      <p>Pour un traitement plus rapide, adressez votre e-mail directement au bon service.</p>
+      <span class="trait"></span>
+    </div>
+    <div class="svc-grille">
+      <div class="svc"><span class="carte-haut"></span><div class="in"><h3>Contact</h3><a href="mailto:contact@auralineassurances.fr">contact@auralineassurances.fr</a><p>Premier contact, renseignements généraux, demande de devis et prise de rendez-vous.</p></div></div>
+      <div class="svc"><div class="in"><h3>Gestion</h3><a href="mailto:gestion@auralineassurances.fr">gestion@auralineassurances.fr</a><p>Vie de votre contrat : modifications, avenants, garanties, attestations et résiliation.</p></div></div>
+      <div class="svc"><div class="in"><h3>Indemnisation</h3><a href="mailto:indemnisation@auralineassurances.fr">indemnisation@auralineassurances.fr</a><p>Déclaration et suivi de vos sinistres, transmission des pièces justificatives et versement de vos indemnités.</p></div></div>
+      <div class="svc"><div class="in"><h3>Comptabilité</h3><a href="mailto:comptabilite@auralineassurances.fr">comptabilite@auralineassurances.fr</a><p>Commissions, copies d'échéance, cotisations, factures, prélèvements, remboursements et justificatifs.</p></div></div>
+      <div class="svc"><div class="in"><h3>Réclamation</h3><a href="mailto:reclamation@auralineassurances.fr">reclamation@auralineassurances.fr</a><p>Toute insatisfaction ou réclamation concernant un contrat, une prestation ou la qualité de service.</p></div></div>
+      <div class="svc"><div class="in"><h3>Données personnelles</h3><a href="mailto:rgpd@auralineassurances.fr">rgpd@auralineassurances.fr</a><p>Exercice de vos droits RGPD : accès, rectification, effacement, opposition et portabilité de vos données.</p></div></div>
+    </div>
+    <div class="note">Un doute sur le bon service ? Écrivez à <a href="mailto:contact@auralineassurances.fr" style="font-weight:600">contact@auralineassurances.fr</a>, nous transmettrons votre message.</div>
+  </div>
+</section>
+
+<div class="marine">
+  <div class="inner">
+    <div class="form-carte">
+      <span class="haut" style="position:absolute;top:0;left:0;height:3px;width:64px;background:var(--filet)"></span>
+
+      <div id="formulaire">
+        <div class="surtitre">Formulaire</div>
+        <h2>Écrivez-nous ici</h2>
+        <p class="aide">Les champs suivis d'un astérisque sont obligatoires.</p>
+
+        <form id="f" novalidate>
+          <div class="champ">
+            <label for="type">Type de client *</label>
+            <select id="type" name="type">
+              <option value="">Sélectionnez…</option>
+              <option>Particulier</option>
+              <option>Indépendant / TNS</option>
+              <option>Entreprise</option>
+              <option>Gestion immobilière</option>
+              <option>Autre</option>
+            </select>
+            <span class="err" data-err="type"></span>
+          </div>
+
+          <div class="duo">
+            <div class="champ"><label for="nom">Nom de famille *</label><input id="nom" autocomplete="family-name"><span class="err" data-err="nom"></span></div>
+            <div class="champ"><label for="prenom">Prénom *</label><input id="prenom" autocomplete="given-name"><span class="err" data-err="prenom"></span></div>
+            <div class="champ"><label for="email">E‑mail *</label><input id="email" type="email" autocomplete="email"><span class="err" data-err="email"></span></div>
+            <div class="champ"><label for="tel">Téléphone</label><input id="tel" type="tel" placeholder="06 00 00 00 00" autocomplete="tel"></div>
+          </div>
+
+          <div class="pro" id="pro">
+            <div>
+              <div class="titre" id="proTitre">Votre activité</div>
+              <div class="sous" id="proAide"></div>
+            </div>
+            <div class="champ"><label for="societe" id="lSociete">Dénomination</label><input id="societe" autocomplete="organization"><span class="err" data-err="societe"></span></div>
+            <div class="duo">
+              <div class="champ"><label for="siret" id="lSiret">Siret</label><input id="siret" placeholder="000 000 000 00000"><span class="hint">14 chiffres</span><span class="err" data-err="siret"></span></div>
+              <div class="champ" id="cContact" hidden><label for="contact">Personne de contact *</label><input id="contact"><span class="hint">Nom et prénom</span><span class="err" data-err="contact"></span></div>
+              <div class="champ"><label for="poste" id="lPoste">Fonction</label><input id="poste"><span class="err" data-err="poste"></span></div>
+            </div>
+            <div class="champ" id="cActivite" hidden><label for="activite">Activité exercée *</label><input id="activite" placeholder="Profession, code APE ou secteur"><span class="err" data-err="activite"></span></div>
+            <div class="duo" id="cEntreprise" hidden>
+              <div class="champ"><label for="representant">Représentant légal</label><input id="representant"><span class="hint">Nom et prénom — facultatif</span></div>
+              <div class="champ"><label for="effectif">Effectif *</label>
+                <select id="effectif">
+                  <option value="">Sélectionnez…</option>
+                  <option>1 à 9 salariés</option><option>10 à 49 salariés</option><option>50 à 249 salariés</option><option>250 salariés et plus</option>
+                </select><span class="err" data-err="effectif"></span>
+              </div>
+            </div>
+            <div class="duo" id="cGestion" hidden>
+              <div class="champ"><label for="lots">Nombre de lots gérés *</label><input id="lots" placeholder="120"><span class="err" data-err="lots"></span></div>
+              <div class="champ"><label for="carte">Carte professionnelle</label><input id="carte"><span class="hint">N° CPI, si applicable</span></div>
+            </div>
+          </div>
+
+          <div class="champ">
+            <label for="message">Comment pouvons-nous vous aider ? *</label>
+            <textarea id="message" rows="6" placeholder="Décrivez votre besoin : contrat concerné, échéance, situation…"></textarea>
+            <span class="err" data-err="message"></span>
+          </div>
+
+          <div class="champ">
+            <label class="consent" for="rgpd"><input type="checkbox" id="rgpd"><span>J'accepte que mes données soient utilisées dans le cadre de ma demande de contact. *</span></label>
+            <span class="err" data-err="rgpd"></span>
+          </div>
+
+          <div class="envoi">
+            <button type="submit">Envoyer</button>
+            <span class="hint" style="max-width:34ch">Votre logiciel de messagerie s'ouvrira avec votre demande déjà rédigée.</span>
+          </div>
+        </form>
+      </div>
+
+      <div id="merci">
+        <div class="surtitre">Message préparé</div>
+        <h2>Votre messagerie vient de s'ouvrir</h2>
+        <p style="margin:0;max-width:56ch">Votre demande a été reprise dans un nouveau courriel, prêt à être envoyé depuis votre boîte e‑mail. Il ne vous reste qu'à cliquer sur « Envoyer ».</p>
+        <p class="hint" style="max-width:56ch">Si votre messagerie ne s'est pas ouverte, <a id="lienSecours" href="mailto:contact@auralineassurances.fr" target="_top">cliquez ici pour l'ouvrir</a>, ou écrivez-nous à <a href="mailto:contact@auralineassurances.fr" target="_top">contact@auralineassurances.fr</a>.</p>
+        <div class="envoi">
+          <button type="button" class="ghost" id="rouvrir">Rouvrir le courriel</button>
+          <button type="button" class="ghost" id="nouveau">Nouvelle demande</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="legal">
+  <div class="wrap cols">
+    <div>
+      <span>Données personnelles · RGPD</span>
+      <p>Les informations recueillies dans ce formulaire sont traitées par Auraline Assurances, responsable de traitement, aux seules fins de répondre à votre demande et, le cas échéant, d'établir une proposition d'assurance. Base légale : votre consentement et l'exécution de mesures précontractuelles. Données conservées 3 ans à compter du dernier contact, transmises aux seuls assureurs partenaires nécessaires à l'étude du dossier. Droits d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité exerçables à <a href="mailto:rgpd@auralineassurances.fr">rgpd@auralineassurances.fr</a> ; réclamation possible auprès de la CNIL.</p>
+    </div>
+    <div>
+      <span>Cadre réglementaire</span>
+      <p>Auraline Assurances, cabinet de courtage en assurances, 990 332 462 R.C.S. Paris, ORIAS n° en cours d'enregistrement (www.orias.fr), en qualité de courtier d'assurance. Activité soumise au contrôle de l'ACPR — Autorité de contrôle prudentiel et de résolution, 4 place de Budapest, CS 92459, 75436 Paris Cedex 09. En cas de désaccord persistant après réclamation écrite auprès du cabinet, La Médiation de l'Assurance peut être saisie gratuitement : TSA 50110, 75441 Paris Cedex 09.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="https://www.auralineassurances.fr/"><img src="images/logo-auraline-clair.png" alt="Auraline Assurances · Courtage — retour à l'accueil"></a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var DEST = 'contact@auralineassurances.fr';
+  var $ = function(id){ return document.getElementById(id); };
+
+  // date du jour
+  var d = new Date();
+  var j = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  $('jour').textContent = j.charAt(0).toUpperCase() + j.slice(1);
+
+  // ouvert / fermé
+  (function(){
+    var n = new Date(), jour = n.getDay(), m = n.getHours()*60 + n.getMinutes();
+    var fin = jour === 5 ? 17*60 : 17*60+30;
+    var ouvert = jour !== 0 && jour !== 6 && ((m >= 570 && m < 720) || (m >= 810 && m < fin));
+    var el = $('statut');
+    el.className = 'pastille' + (ouvert ? ' ouvert' : '');
+    el.innerHTML = '<i></i>' + (ouvert ? 'Ouvert actuellement' : 'Fermé actuellement');
+  })();
+
+  var PROFILS = {
+    'Indépendant / TNS': {titre:'Votre activité', aide:"Ces éléments permettent d'étudier votre protection sociale et vos garanties professionnelles.",
+      societe:'Dénomination *', siret:'Siret *', poste:'Statut juridique *', activite:true, contact:false, entreprise:false, gestion:false,
+      requis:['societe','siret','poste','activite']},
+    'Entreprise': {titre:'Votre entreprise', aide:'Pour une étude collective, le Siret et la personne de contact sont indispensables.',
+      societe:'Raison sociale *', siret:'Siret *', poste:'Fonction du contact *', activite:false, contact:true, entreprise:true, gestion:false,
+      requis:['societe','siret','contact','poste','effectif']},
+    'Gestion immobilière': {titre:'Votre société de gestion', aide:'Précisez le périmètre géré pour dimensionner les garanties immeuble et RC professionnelle.',
+      societe:'Nom de la société *', siret:'Siret *', poste:'Votre fonction *', activite:false, contact:false, entreprise:false, gestion:true,
+      requis:['societe','siret','poste','lots']},
+    'Autre': {titre:'Votre structure', aide:'Renseignez ce que vous pouvez : nous reviendrons vers vous pour compléter.',
+      societe:'Structure', siret:'Siret', poste:'Fonction', activite:false, contact:false, entreprise:false, gestion:false, requis:[]}
+  };
+
+  function profil(){ return PROFILS[$('type').value] || null; }
+
+  function majProfil(){
+    var p = profil();
+    $('pro').className = 'pro' + (p ? ' on' : '');
+    if(!p) return;
+    $('proTitre').textContent = p.titre;
+    $('proAide').textContent = p.aide;
+    $('lSociete').textContent = p.societe;
+    $('lSiret').textContent = p.siret;
+    $('lPoste').textContent = p.poste;
+    $('cActivite').hidden = !p.activite;
+    $('cContact').hidden = !p.contact;
+    $('cEntreprise').hidden = !p.entreprise;
+    $('cGestion').hidden = !p.gestion;
+  }
+  $('type').addEventListener('change', function(){ majProfil(); erreur('type',''); });
+
+  function erreur(champ, texte){
+    var e = document.querySelector('[data-err="' + champ + '"]');
+    if(e) e.textContent = texte || '';
+    var f = $(champ);
+    if(f) f.classList.toggle('ko', !!texte);
+  }
+  ['nom','prenom','email','tel','societe','siret','contact','poste','activite','effectif','lots','message'].forEach(function(k){
+    var el = $(k); if(el) el.addEventListener('input', function(){ erreur(k,''); });
+  });
+  $('rgpd').addEventListener('change', function(){ erreur('rgpd',''); });
+
+  function valider(){
+    var ok = true, p = profil();
+    function req(k, msg){ if(!($(k).value || '').trim()){ erreur(k, msg || 'Champ obligatoire.'); ok = false; } }
+    if(!$('type').value){ erreur('type','Merci de préciser votre situation.'); ok = false; }
+    req('nom'); req('prenom');
+    if(!$('email').value.trim()){ erreur('email','Champ obligatoire.'); ok = false; }
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())){ erreur('email','Adresse e‑mail invalide.'); ok = false; }
+    req('message','Merci de décrire votre demande.');
+    if(!$('rgpd').checked){ erreur('rgpd','Votre consentement est nécessaire pour traiter la demande.'); ok = false; }
+    if(p){
+      p.requis.forEach(function(k){ req(k, 'Champ obligatoire pour ce type de client.'); });
+      var si = $('siret').value.replace(/\D/g,'');
+      if($('siret').value.trim() && si.length !== 14){ erreur('siret','Le Siret comporte 14 chiffres.'); ok = false; }
+      if(p.gestion && $('lots').value.trim() && !/^\d+$/.test($('lots').value.trim())){ erreur('lots','Indiquez un nombre.'); ok = false; }
+    }
+    return ok;
+  }
+
+  function lien(){
+    var v = function(id){ return ($(id).value || '').trim(); };
+    var p = profil();
+    var sujet = 'Demande de contact — ' + [v('prenom'), v('nom')].filter(Boolean).join(' ');
+    var l = ['Type de client : ' + v('type'), 'Nom : ' + v('nom'), 'Prénom : ' + v('prenom'), 'E-mail : ' + v('email'), 'Téléphone : ' + (v('tel') || '—')];
+    if(p){
+      l.push('', p.titre + ' :', 'Dénomination : ' + (v('societe') || '—'), 'Siret : ' + (v('siret') || '—'), 'Fonction : ' + (v('poste') || '—'));
+      if(p.activite) l.push('Activité : ' + (v('activite') || '—'));
+      if(p.contact) l.push('Personne de contact : ' + (v('contact') || '—'));
+      if(p.entreprise) l.push('Représentant légal : ' + (v('representant') || '—'), 'Effectif : ' + (v('effectif') || '—'));
+      if(p.gestion) l.push('Lots gérés : ' + (v('lots') || '—'), 'Carte professionnelle : ' + (v('carte') || '—'));
+    }
+    l.push('', 'Demande :', v('message'), '', 'Consentement RGPD : accordé le ' + new Date().toLocaleDateString('fr-FR'));
+    return 'mailto:' + DEST + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(l.join('\n'));
+  }
+
+  function ouvrirMessagerie(url){
+    var a = document.createElement('a');
+    a.href = url; a.target = '_top'; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 0);
+    setTimeout(function(){
+      try{ if(window.top && window.top !== window.self){ window.top.location.href = url; return; } }catch(err){}
+      window.location.href = url;
+    }, 350);
+  }
+
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!valider()) return;
+    var url = lien();
+    $('lienSecours').href = url;
+    ouvrirMessagerie(url);
+    $('formulaire').style.display = 'none';
+    $('merci').className = 'on';
+  });
+  $('rouvrir').addEventListener('click', function(){ ouvrirMessagerie($('lienSecours').href || lien()); });
+  $('nouveau').addEventListener('click', function(){
+    $('f').reset(); majProfil();
+    $('merci').className = '';
+    $('formulaire').style.display = '';
+  });
+})();
+</script>
+</body>
+</html>
